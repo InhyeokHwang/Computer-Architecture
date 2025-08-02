@@ -1,0 +1,365 @@
+instruction memory:
+	instrMem[ 0 ]	= 0x00810005	= 8454149	= lw 0 1 5
+	instrMem[ 1 ]	= 0x00080003	= 524291	= add 3 1 0
+	instrMem[ 2 ]	= 0x00090001	= 589825	= add 1 1 1
+	instrMem[ 3 ]	= 0x00090002	= 589826	= add 2 1 1
+	instrMem[ 4 ]	= 0x01800000	= 25165824	= halt
+	instrMem[ 5 ]	= 0x00000005	= 5	= add 5 0 0
+
+@@@
+state before cycle 0 starts:
+	pc = 0
+	data memory:
+		dataMem[ 0 ] = 8454149
+		dataMem[ 1 ] = 524291
+		dataMem[ 2 ] = 589825
+		dataMem[ 3 ] = 589826
+		dataMem[ 4 ] = 25165824
+		dataMem[ 5 ] = 5
+	registers:
+		reg[ 0 ] = 0
+		reg[ 1 ] = 0
+		reg[ 2 ] = 0
+		reg[ 3 ] = 0
+		reg[ 4 ] = 0
+		reg[ 5 ] = 0
+		reg[ 6 ] = 0
+		reg[ 7 ] = 0
+	IF/ID pipeline register:
+		pc = 0 (Don't Care), instruction = 29360128 (noop)
+	ID/EX pipeline register:
+		pc = 0 (Don't Care), instruction = 29360128 (noop)
+		readRegRs = 0 (Don't Care)
+		readRegRt = 0 (Don't Care)
+	EX/MEM pipeline register:
+		pc = 0 (Don't Care), instruction = 29360128 (noop)
+		branchTarget 0 (Don't Care)
+		aluResult = 0 (Don't Care)
+	MEM/WB pipeline register:
+		pc = 0 (Don't Care), instruction = 29360128 (noop)
+		writeRegRd = 0 (Don't Care)
+		writeData = 0 (Don't Care)
+end state
+
+@@@
+state before cycle 1 starts:
+	pc = 1
+	data memory:
+		dataMem[ 0 ] = 8454149
+		dataMem[ 1 ] = 524291
+		dataMem[ 2 ] = 589825
+		dataMem[ 3 ] = 589826
+		dataMem[ 4 ] = 25165824
+		dataMem[ 5 ] = 5
+	registers:
+		reg[ 0 ] = 0
+		reg[ 1 ] = 0
+		reg[ 2 ] = 0
+		reg[ 3 ] = 0
+		reg[ 4 ] = 0
+		reg[ 5 ] = 0
+		reg[ 6 ] = 0
+		reg[ 7 ] = 0
+	IF/ID pipeline register:
+		pc = 1, instruction = 8454149 (lw 0 1 5)
+	ID/EX pipeline register:
+		pc = 0 (Don't Care), instruction = 29360128 (noop)
+		readRegRs = 0 (Don't Care)
+		readRegRt = 0 (Don't Care)
+	EX/MEM pipeline register:
+		pc = 0 (Don't Care), instruction = 29360128 (noop)
+		branchTarget 0 (Don't Care)
+		aluResult = 0 (Don't Care)
+	MEM/WB pipeline register:
+		pc = 0 (Don't Care), instruction = 29360128 (noop)
+		writeRegRd = 0 (Don't Care)
+		writeData = 0 (Don't Care)
+end state
+
+@@@
+state before cycle 2 starts:
+	pc = 2
+	data memory:
+		dataMem[ 0 ] = 8454149
+		dataMem[ 1 ] = 524291
+		dataMem[ 2 ] = 589825
+		dataMem[ 3 ] = 589826
+		dataMem[ 4 ] = 25165824
+		dataMem[ 5 ] = 5
+	registers:
+		reg[ 0 ] = 0
+		reg[ 1 ] = 0
+		reg[ 2 ] = 0
+		reg[ 3 ] = 0
+		reg[ 4 ] = 0
+		reg[ 5 ] = 0
+		reg[ 6 ] = 0
+		reg[ 7 ] = 0
+	IF/ID pipeline register:
+		pc = 2, instruction = 524291 (add 3 1 0)
+	ID/EX pipeline register:
+		pc = 1, instruction = 8454149 (lw 0 1 5)
+		readRegRs = 0
+		readRegRt = 1
+		offset = 5
+	EX/MEM pipeline register:
+		pc = 0 (Don't Care), instruction = 29360128 (noop)
+		branchTarget 0 (Don't Care)
+		aluResult = 0 (Don't Care)
+	MEM/WB pipeline register:
+		pc = 0 (Don't Care), instruction = 29360128 (noop)
+		writeRegRd = 0 (Don't Care)
+		writeData = 0 (Don't Care)
+end state
+
+@@@
+state before cycle 3 starts:
+	pc = 2
+	data memory:
+		dataMem[ 0 ] = 8454149
+		dataMem[ 1 ] = 524291
+		dataMem[ 2 ] = 589825
+		dataMem[ 3 ] = 589826
+		dataMem[ 4 ] = 25165824
+		dataMem[ 5 ] = 5
+	registers:
+		reg[ 0 ] = 0
+		reg[ 1 ] = 0
+		reg[ 2 ] = 0
+		reg[ 3 ] = 0
+		reg[ 4 ] = 0
+		reg[ 5 ] = 0
+		reg[ 6 ] = 0
+		reg[ 7 ] = 0
+	IF/ID pipeline register:
+		pc = 2, instruction = 524291 (add 3 1 0)
+	ID/EX pipeline register:
+		pc = 0 (Don't Care), instruction = 29360128 (noop)
+		readRegRs = 0 (Don't Care)
+		readRegRt = 0 (Don't Care)
+	EX/MEM pipeline register:
+		pc = 1, instruction = 8454149 (lw 0 1 5)
+		branchTarget 6 (Don't Care)
+		aluResult = 5
+	MEM/WB pipeline register:
+		pc = 0 (Don't Care), instruction = 29360128 (noop)
+		writeRegRd = 0 (Don't Care)
+		writeData = 0 (Don't Care)
+end state
+
+@@@
+state before cycle 4 starts:
+	pc = 3
+	data memory:
+		dataMem[ 0 ] = 8454149
+		dataMem[ 1 ] = 524291
+		dataMem[ 2 ] = 589825
+		dataMem[ 3 ] = 589826
+		dataMem[ 4 ] = 25165824
+		dataMem[ 5 ] = 5
+	registers:
+		reg[ 0 ] = 0
+		reg[ 1 ] = 0
+		reg[ 2 ] = 0
+		reg[ 3 ] = 0
+		reg[ 4 ] = 0
+		reg[ 5 ] = 0
+		reg[ 6 ] = 0
+		reg[ 7 ] = 0
+	IF/ID pipeline register:
+		pc = 3, instruction = 589825 (add 1 1 1)
+	ID/EX pipeline register:
+		pc = 2, instruction = 524291 (add 3 1 0)
+		readRegRs = 1
+		readRegRt = 0
+		readRegRd = 3
+	EX/MEM pipeline register:
+		pc = 0 (Don't Care), instruction = 29360128 (noop)
+		branchTarget 0 (Don't Care)
+		aluResult = 0 (Don't Care)
+	MEM/WB pipeline register:
+		pc = 1, instruction = 8454149 (lw 0 1 5)
+		writeRegRd = 1
+		writeData = 5
+end state
+
+@@@
+state before cycle 5 starts:
+	pc = 4
+	data memory:
+		dataMem[ 0 ] = 8454149
+		dataMem[ 1 ] = 524291
+		dataMem[ 2 ] = 589825
+		dataMem[ 3 ] = 589826
+		dataMem[ 4 ] = 25165824
+		dataMem[ 5 ] = 5
+	registers:
+		reg[ 0 ] = 0
+		reg[ 1 ] = 5
+		reg[ 2 ] = 0
+		reg[ 3 ] = 0
+		reg[ 4 ] = 0
+		reg[ 5 ] = 0
+		reg[ 6 ] = 0
+		reg[ 7 ] = 0
+	IF/ID pipeline register:
+		pc = 4, instruction = 589826 (add 2 1 1)
+	ID/EX pipeline register:
+		pc = 3, instruction = 589825 (add 1 1 1)
+		readRegRs = 1
+		readRegRt = 1
+		readRegRd = 1
+	EX/MEM pipeline register:
+		pc = 2, instruction = 524291 (add 3 1 0)
+		branchTarget 5 (Don't Care)
+		aluResult = 5
+	MEM/WB pipeline register:
+		pc = 0 (Don't Care), instruction = 29360128 (noop)
+		writeRegRd = 0 (Don't Care)
+		writeData = 0 (Don't Care)
+end state
+
+@@@
+state before cycle 6 starts:
+	pc = 5
+	data memory:
+		dataMem[ 0 ] = 8454149
+		dataMem[ 1 ] = 524291
+		dataMem[ 2 ] = 589825
+		dataMem[ 3 ] = 589826
+		dataMem[ 4 ] = 25165824
+		dataMem[ 5 ] = 5
+	registers:
+		reg[ 0 ] = 0
+		reg[ 1 ] = 5
+		reg[ 2 ] = 0
+		reg[ 3 ] = 0
+		reg[ 4 ] = 0
+		reg[ 5 ] = 0
+		reg[ 6 ] = 0
+		reg[ 7 ] = 0
+	IF/ID pipeline register:
+		pc = 5, instruction = 25165824 (halt)
+	ID/EX pipeline register:
+		pc = 4, instruction = 589826 (add 2 1 1)
+		readRegRs = 1
+		readRegRt = 1
+		readRegRd = 2
+	EX/MEM pipeline register:
+		pc = 3, instruction = 589825 (add 1 1 1)
+		branchTarget 4 (Don't Care)
+		aluResult = 10
+	MEM/WB pipeline register:
+		pc = 2, instruction = 524291 (add 3 1 0)
+		writeRegRd = 3
+		writeData = 5
+end state
+
+@@@
+state before cycle 7 starts:
+	pc = 6
+	data memory:
+		dataMem[ 0 ] = 8454149
+		dataMem[ 1 ] = 524291
+		dataMem[ 2 ] = 589825
+		dataMem[ 3 ] = 589826
+		dataMem[ 4 ] = 25165824
+		dataMem[ 5 ] = 5
+	registers:
+		reg[ 0 ] = 0
+		reg[ 1 ] = 5
+		reg[ 2 ] = 0
+		reg[ 3 ] = 5
+		reg[ 4 ] = 0
+		reg[ 5 ] = 0
+		reg[ 6 ] = 0
+		reg[ 7 ] = 0
+	IF/ID pipeline register:
+		pc = 6, instruction = 5 (add 5 0 0)
+	ID/EX pipeline register:
+		pc = 5, instruction = 25165824 (halt)
+		readRegRs = 0 (Don't Care)
+		readRegRt = 0 (Don't Care)
+	EX/MEM pipeline register:
+		pc = 4, instruction = 589826 (add 2 1 1)
+		branchTarget 6 (Don't Care)
+		aluResult = 20
+	MEM/WB pipeline register:
+		pc = 3, instruction = 589825 (add 1 1 1)
+		writeRegRd = 1
+		writeData = 10
+end state
+
+@@@
+state before cycle 8 starts:
+	pc = 7
+	data memory:
+		dataMem[ 0 ] = 8454149
+		dataMem[ 1 ] = 524291
+		dataMem[ 2 ] = 589825
+		dataMem[ 3 ] = 589826
+		dataMem[ 4 ] = 25165824
+		dataMem[ 5 ] = 5
+	registers:
+		reg[ 0 ] = 0
+		reg[ 1 ] = 10
+		reg[ 2 ] = 0
+		reg[ 3 ] = 5
+		reg[ 4 ] = 0
+		reg[ 5 ] = 0
+		reg[ 6 ] = 0
+		reg[ 7 ] = 0
+	IF/ID pipeline register:
+		pc = 7, instruction = 29360128 (noop)
+	ID/EX pipeline register:
+		pc = 6, instruction = 5 (add 5 0 0)
+		readRegRs = 0
+		readRegRt = 0
+		readRegRd = 5
+	EX/MEM pipeline register:
+		pc = 5, instruction = 25165824 (halt)
+		branchTarget 5 (Don't Care)
+		aluResult = 0 (Don't Care)
+	MEM/WB pipeline register:
+		pc = 4, instruction = 589826 (add 2 1 1)
+		writeRegRd = 2
+		writeData = 20
+end state
+Machine halted
+Total of 9 cycles executed
+Final state of machine:
+
+@@@
+state before cycle 9 starts:
+	pc = 8
+	data memory:
+		dataMem[ 0 ] = 8454149
+		dataMem[ 1 ] = 524291
+		dataMem[ 2 ] = 589825
+		dataMem[ 3 ] = 589826
+		dataMem[ 4 ] = 25165824
+		dataMem[ 5 ] = 5
+	registers:
+		reg[ 0 ] = 0
+		reg[ 1 ] = 10
+		reg[ 2 ] = 20
+		reg[ 3 ] = 5
+		reg[ 4 ] = 0
+		reg[ 5 ] = 0
+		reg[ 6 ] = 0
+		reg[ 7 ] = 0
+	IF/ID pipeline register:
+		pc = 8, instruction = 29360128 (noop)
+	ID/EX pipeline register:
+		pc = 7, instruction = 29360128 (noop)
+		readRegRs = 0 (Don't Care)
+		readRegRt = 0 (Don't Care)
+	EX/MEM pipeline register:
+		pc = 6, instruction = 5 (add 5 0 0)
+		branchTarget 11 (Don't Care)
+		aluResult = 0
+	MEM/WB pipeline register:
+		pc = 5, instruction = 25165824 (halt)
+		writeRegRd = 0 (Don't Care)
+		writeData = 0 (Don't Care)
+end state
